@@ -7,10 +7,10 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 ### Added
 - `cheat_on_close` also flags backtesting.py `Backtest(..., trade_on_close=True)` in a module that imports
   `backtesting`, which fills at the close of the same bar whose close produced the signal. `trade_on_close=False`
-  and a `Backtest` call without the import are not flagged. (#56)
+  and a `Backtest` call without the import are not flagged. (#56, #59, thanks @Saksham576)
 - `full_sample_statistic` also catches whole-series NumPy reductions (`mean`, `std`, `var`, `median`, `min`, `max`, `nanmean`,
   `nanstd`, `percentile`, and `quantile`) when NumPy is imported as `np` or `numpy`, while skipping cross-sectional
-  (`axis=1`), literal-list, reporting, and trailing-window forms.
+  (`axis=1`), literal-list, reporting, and trailing-window forms. (#55, #58, thanks @lw-liuwang)
 - Static rule `two_sided_filter` (high): flags zero-phase and two-sided filters (`filtfilt`, `sosfiltfilt`,
   `savgol_filter`, `gaussian_filter1d`, `hpfilter`, `bkfilter`, `cffilter`, and `seasonal_decompose` without
   `two_sided=False`), which combine past and future rows at every date. Causal filters (`lfilter`, `sosfilt`,
