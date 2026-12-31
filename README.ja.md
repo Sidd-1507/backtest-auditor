@@ -56,7 +56,7 @@ backtest-leak-auditor --list-rules                               # print every s
 GitHub Action での最小構成：
 
 ```yaml
-- uses: taku629/backtest-auditor@v0.6.0   # pin a release tag or commit SHA
+- uses: taku629/backtest-auditor@v0.7.0   # pin a release tag or commit SHA
   with:
     paths: "strategies/**/*.py"
     fail-on: high
@@ -110,7 +110,7 @@ backtest-leak-auditor strategy.py --fix --write --no-llm     # write the determi
 backtest-leak-auditor strategy.py --report audit.html        # self-contained HTML (or .md) audit report
 ```
 
-- **GitHub Action**: `uses: taku629/backtest-auditor@v0.6.0` に `paths:` を指定すると、PR 上で該当行へのアノテーション表示と SARIF アップロードを行います。
+- **GitHub Action**: `uses: taku629/backtest-auditor@v0.7.0` に `paths:` を指定すると、PR 上で該当行へのアノテーション表示と SARIF アップロードを行います。
 - **pre-commit フック**: `.pre-commit-hooks.yaml` に `backtest-auditor`（フル監査）と `backtest-auditor-static`（静的解析のみ）の 2 つを用意しています。
 
 詳細な設定例と出力フォーマットは [`docs/ci.md`](docs/ci.md) を参照してください。
