@@ -24,5 +24,5 @@
 | `full_sample_scaler` | medium | scikit-learn scaler fitted on an unsliced series learns statistics from future rows. |
 | `plain_merge` | medium | Plain .merge() inside a freqtrade populate_* function may leak unclosed higher-timeframe candles. |
 | `future_label` | medium | Negative shift/pct_change/diff building a supervised label (safe only with walk-forward fitting). |
-| `cheat_on_close` | medium | Backtrader cheat-on-close (set_coc(True) / BackBroker(coc=True)) fills at the close that produced the signal. |
+| `cheat_on_close` | medium | Cheat-on-close fills (backtrader set_coc(True) / BackBroker(coc=True), backtesting.py Backtest(trade_on_close=True)) fill at the close that produced the signal. |
 | `shuffled_split` | medium | train_test_split without shuffle=False, KFold(shuffle=True) or ShuffleSplit mixes future rows into the training set. |

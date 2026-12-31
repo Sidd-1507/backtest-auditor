@@ -5,6 +5,9 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 ## [Unreleased]
 
 ### Added
+- `cheat_on_close` also flags backtesting.py `Backtest(..., trade_on_close=True)` in a module that imports
+  `backtesting`, which fills at the close of the same bar whose close produced the signal. `trade_on_close=False`
+  and a `Backtest` call without the import are not flagged. (#56)
 - `full_sample_statistic` also catches whole-series NumPy reductions (`mean`, `std`, `var`, `median`, `min`, `max`, `nanmean`,
   `nanstd`, `percentile`, and `quantile`) when NumPy is imported as `np` or `numpy`, while skipping cross-sectional
   (`axis=1`), literal-list, reporting, and trailing-window forms.

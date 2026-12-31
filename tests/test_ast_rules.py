@@ -323,11 +323,23 @@ def test_cheat_on_close_is_flagged(code):
 
 
 @pytest.mark.parametrize("code", [
+    "from backtesting import Backtest\nbt = Backtest(df, SmaCross, trade_on_close=True)",
+    "import backtesting\nbt = backtesting.Backtest(df, SmaCross, trade_on_close=True)",
+])
+def test_trade_on_close_is_flagged(code):
+    f = next(f for f in scan_code(code) if f.rule == "cheat_on_close")
+    assert f.severity == "medium" and f.fix
+
+
+@pytest.mark.parametrize("code", [
     "import backtrader as bt\ncerebro.broker.set_coc(False)",
     "import backtrader as bt\ncerebro.broker.set_coo(True)",
     "import backtrader as bt\nbroker = bt.brokers.BackBroker(cheat_on_open=True)",
     "import backtrader as bt\ncerebro.broker.set_coc(flag)",
     "cerebro.broker.set_coc(True)",
+    "from backtesting import Backtest\nbt = Backtest(df, SmaCross, trade_on_close=False)",
+    "from backtesting import Backtest\nbt = Backtest(df, SmaCross)",
+    "bt = Backtest(df, SmaCross, trade_on_close=True)",
 ])
 def test_cheat_on_close_safe_forms_not_flagged(code):
     assert "cheat_on_close" not in rules(code)

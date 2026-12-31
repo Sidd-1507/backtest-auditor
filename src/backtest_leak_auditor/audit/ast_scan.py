@@ -127,7 +127,7 @@ STATIC_RULES: dict[str, dict[str, str]] = {
     },
     "cheat_on_close": {
         "severity": "medium",
-        "description": "Backtrader cheat-on-close (set_coc(True) / BackBroker(coc=True)) fills at the close that produced the signal.",
+        "description": "Cheat-on-close fills (backtrader set_coc(True) / BackBroker(coc=True), backtesting.py Backtest(trade_on_close=True)) fill at the close that produced the signal.",
     },
     "shuffled_split": {
         "severity": "medium",
@@ -776,10 +776,14 @@ def _rooted_at_self(node) -> bool:
 
 def future_bar_rules(tree: ast.Module, snip) -> list[Finding]:
     """In a module importing backtrader: ``self.<line>[k]`` with k > 0, ``.get(ago=k>0)``, ``.date(k>0)``."""
-    uses_bt = any((isinstance(n, ast.Import) and any(a.name.split(".")[0] == "backtrader" for a in n.names)) or
-                  (isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] == "backtrader")
-                  for n in ast.walk(tree))
-    if not uses_bt:
+    def imports(root: str) -> bool:
+        return any((isinstance(n, ast.Import) and any(a.name.split(".")[0] == root for a in n.names)) or
+                   (isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] == root)
+                   for n in ast.walk(tree))
+
+    uses_bt = imports("backtrader")
+    uses_backtesting = imports("backtesting")
+    if not uses_bt and not uses_backtesting:
         return []
     out = []
     for node in ast.walk(tree):
@@ -787,8 +791,8 @@ def future_bar_rules(tree: ast.Module, snip) -> list[Finding]:
             continue
         func = node.func
         name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", None)
-        cheat = (name == "set_coc" and bool(node.args) and _is_true(node.args[0])) or \
-            (name == "BackBroker" and _is_true(_kw(node, "coc")))
+        cheat = uses_bt and ((name == "set_coc" and bool(node.args) and _is_true(node.args[0])) or
+                             (name == "BackBroker" and _is_true(_kw(node, "coc"))))
         if cheat:
             out.append(_finding(
                 "cheat_on_close", node.lineno, snip(node),
@@ -796,6 +800,14 @@ def future_bar_rules(tree: ast.Module, snip) -> list[Finding]:
                 "produced the signal; a live system cannot decide with that close and trade at it.",
                 "Turn cheat-on-close off (set_coc(False)) so orders fill at the next bar, or use "
                 "cheat-on-open with next_open() to trade at the next open."))
+        if uses_backtesting and name == "Backtest" and _is_true(_kw(node, "trade_on_close")):
+            out.append(_finding(
+                "cheat_on_close", node.lineno, snip(node),
+                "backtesting.py trade_on_close=True fills a market order at the close of the same bar whose "
+                "close produced the signal; a live system cannot decide with that close and trade at it.",
+                "Drop trade_on_close (or set it False) so orders fill at the next bar's open."))
+    if not uses_bt:
+        return out
 
     for cls in (n for n in ast.walk(tree) if isinstance(n, ast.ClassDef)):
         for node in ast.walk(cls):
