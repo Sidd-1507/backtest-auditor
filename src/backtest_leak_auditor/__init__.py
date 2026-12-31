@@ -1,3 +1,3 @@
 """Backtest Auditor: deterministic look-ahead, survivorship and overfitting checks for trading-strategy code."""
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"

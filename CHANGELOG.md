@@ -4,6 +4,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-31
+
 ### Added
 - `cheat_on_close` also flags backtesting.py `Backtest(..., trade_on_close=True)` in a module that imports
   `backtesting`, which fills at the close of the same bar whose close produced the signal. `trade_on_close=False`
@@ -15,7 +17,11 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   `savgol_filter`, `gaussian_filter1d`, `hpfilter`, `bkfilter`, `cffilter`, and `seasonal_decompose` without
   `two_sided=False`), which combine past and future rows at every date. Causal filters (`lfilter`, `sosfilt`,
   `seasonal_decompose(..., two_sided=False)`) and calls inside trailing `.rolling()/.expanding().apply()` lambdas
-  are not flagged.
+  are not flagged. (#53)
+
+### Changed
+- Updated `action.yml` description for the GitHub Marketplace listing. (#57)
+- GitHub Action (`@v0.7.0`) and pre-commit (`rev: v0.7.0`) examples now pin the new release.
 
 ## [0.6.0] - 2026-12-30
 

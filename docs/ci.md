@@ -115,7 +115,7 @@ Pass `--format json` to emit a machine-readable report (rendered by `render_json
 ```json
 {
   "tool": "Backtest Auditor",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "data": "synthetic (50 tickers, 1512 dates, 2019-01-02..2024-10-17)",
   "fail_on": "high",
   "passed": false,
@@ -181,7 +181,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: taku629/backtest-auditor@v0.6.0   # pin a release tag or SHA
+      - uses: taku629/backtest-auditor@v0.7.0   # pin a release tag or SHA
         with:
           paths: "strategies/**/*.py"
           fail-on: high                       # critical | high | warning
@@ -215,7 +215,7 @@ upload the `*.fixed.py` files as artifacts. The verdict on the original file is 
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/taku629/backtest-auditor
-    rev: v0.6.0                    # pin a release tag or SHA
+    rev: v0.7.0                    # pin a release tag or SHA
     hooks:
       - id: backtest-auditor
         files: ^strategies/.*\.py$
