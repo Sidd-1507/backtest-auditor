@@ -4,6 +4,9 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ## [Unreleased]
 
+### Added
+- `full_sample_scaler` now detects scikit-learn `SimpleImputer`, `KNNImputer`, and `IterativeImputer` fitted on unsliced data, while skipping explicitly sliced training windows. (#61)
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
